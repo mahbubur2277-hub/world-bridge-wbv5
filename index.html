@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#12385a">
+  <meta name="description" content="Private World Bridge Visa customer management">
+  <title>World Bridge Visa – WBV5</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div><div class="brand">WORLD BRIDGE VISA</div><small>Customer Management · WBV5</small></div>
+    <div class="top-actions"><span id="syncState" class="pill">Not connected</span><button id="homeBtn" class="home-btn hidden" type="button" aria-label="Go to home dashboard"><span aria-hidden="true">⌂</span> <span class="home-label">Home</span></button><button id="logoutBtn" class="secondary hidden">Sign out</button></div>
+  </header>
+  <main>
+    <section id="setupNotice" class="notice hidden">
+      <h2>WBV5 setup required</h2>
+      <p>Enter your Supabase Project URL and anon/publishable key in <code>config.js</code>, then redeploy this folder using HTTPS hosting.</p>
+    </section>
+    <section id="loginView" class="panel auth">
+      <h1>Admin sign in</h1>
+      <p>Sign in with your approved World Bridge account.</p>
+      <label>Email<input id="email" type="email" autocomplete="username"></label>
+      <label>Password<input id="password" type="password" autocomplete="current-password"></label>
+      <button id="loginBtn">Sign in</button>
+      <p id="loginMsg" class="message" role="status"></p>
+    </section>
+    <section id="appView" class="hidden">
+      <nav class="tabs">
+        <button class="tab active" data-tab="dashboard">Dashboard</button>
+        <button class="tab" data-tab="customers">Customers</button>
+        <button class="tab" data-tab="applications">Applications</button>
+      </nav>
+      <section id="dashboardTab" class="tabpage">
+        <div class="pagehead"><div><h1>Dashboard</h1><p>World Bridge customer overview</p></div><button id="newCustomerTop">+ Add customer</button></div>
+        <div class="stats">
+          <article><span>Total customers</span><strong id="totalCount">0</strong></article>
+          <article><span>New customers</span><strong id="newCount">0</strong></article>
+          <article><span>On process</span><strong id="processCount">0</strong></article>
+          <article><span>Visa success</span><strong id="successCount">0</strong></article>
+          <article><span>Refused</span><strong id="refusedCount">0</strong></article>
+          <article><span>Closed</span><strong id="closedCount">0</strong></article>
+        </div>
+        <div class="panel"><h2>Recent customers</h2><div id="recentList" class="empty">No customer records yet.</div></div>
+      </section>
+      <section id="customersTab" class="tabpage hidden">
+        <div class="pagehead"><div><h1>Customers</h1><p>Search and manage customer records</p></div><button id="newCustomerBtn">+ Add customer</button></div>
+        <div class="toolbar"><input id="searchBox" placeholder="Search name, phone, email or customer ID"><select id="statusFilter"><option value="">All statuses</option><option>New Customer</option><option>On Process</option><option>Visa Success</option><option>Refused</option><option>Closed</option></select></div>
+        <div id="customerList" class="list empty">No customer records yet. Add your first customer.</div>
+      </section>
+      <section id="applicationsTab" class="tabpage hidden">
+        <div class="pagehead"><div><h1>Visa applications</h1><p>Applications linked to customers</p></div></div>
+        <div id="applicationList" class="list empty">No applications recorded yet.</div>
+      </section>
+      <section id="customerForm" class="panel hidden">
+        <div class="pagehead"><div><h2 id="formTitle">Add customer</h2><p>Customer details and visa case information</p></div><button id="cancelForm" class="secondary">Close</button></div>
+        <form id="recordForm">
+          <input type="hidden" id="recordId">
+          <div class="formgrid">
+            <label>Full name *<input id="fullName" required></label>
+            <label>Phone number<input id="phone"></label>
+            <label>WhatsApp number<input id="whatsapp"></label>
+            <label>Email address<input id="customerEmail" type="email"></label>
+            <label class="wide">Address<textarea id="address" rows="2"></textarea></label>
+            <label>Contact date<input id="contactDate" type="date"></label>
+            <label>Country<select id="country"><option>Canada</option><option>USA</option><option>Schengen</option><option>UK</option><option>Australia</option><option>Germany</option><option>Other</option></select></label>
+            <label>Visa type<select id="visaType"><option>Visit</option><option>Study</option><option>Work</option><option>Family</option><option>Other</option></select></label>
+            <label>File opening date<input id="fileDate" type="date"></label>
+            <label>Application reference<input id="reference"></label>
+            <label>Submission date<input id="submissionDate" type="date"></label>
+            <label>Application status<select id="status"><option>New Customer</option><option>On Process</option><option>Visa Success</option><option>Refused</option><option>Closed</option></select></label>
+            <label>Decision date<input id="decisionDate" type="date"></label>
+            <label>Visa validity / expiry<input id="expiryDate" type="date"></label>
+            <label class="wide">Notes<textarea id="notes" rows="3"></textarea></label>
+          </div>
+          <div class="formactions"><button type="submit">Save customer</button><button type="button" id="deleteBtn" class="danger hidden">Delete customer</button></div>
+          <p id="formMsg" class="message" role="status"></p>
+        </form>
+      </section>
+    </section>
+  </main>
+  <footer>WBV5 · Private World Bridge system · WhatsApp contact: +44 7824 604257</footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
