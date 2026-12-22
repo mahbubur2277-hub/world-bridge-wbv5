@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#12385a">
   <meta name="description" content="Private World Bridge Visa customer management">
-  <title>World Bridge Visa – WBV5</title>
+  <title>World Bridge Visa – UPDATED WBV5</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/icon-192.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="topbar">
-    <div><div class="brand">WORLD BRIDGE VISA</div><small>Customer Management · WBV5</small></div>
+    <div><div class="brand">WORLD BRIDGE VISA</div><small>Customer Management · UPDATED WBV5</small></div>
     <div class="top-actions"><span id="syncState" class="pill">Not connected</span><button id="homeBtn" class="home-btn hidden" type="button" aria-label="Go to home dashboard"><span aria-hidden="true">⌂</span> <span class="home-label">Home</span></button><button id="logoutBtn" class="secondary hidden">Sign out</button></div>
   </header>
   <main>
@@ -33,6 +33,7 @@
         <button class="tab active" data-tab="dashboard">Dashboard</button>
         <button class="tab" data-tab="customers">Customers</button>
         <button class="tab" data-tab="applications">Applications</button>
+        <button class="tab" data-tab="reports">Reports</button>
       </nav>
       <section id="dashboardTab" class="tabpage">
         <div class="pagehead"><div><h1>Dashboard</h1><p>World Bridge customer overview</p></div><button id="newCustomerTop">+ Add customer</button></div>
@@ -54,6 +55,28 @@
       <section id="applicationsTab" class="tabpage hidden">
         <div class="pagehead"><div><h1>Visa applications</h1><p>Applications linked to customers</p></div></div>
         <div id="applicationList" class="list empty">No applications recorded yet.</div>
+      </section>
+      <section id="reportsTab" class="tabpage hidden">
+        <div class="pagehead"><div><h1>Reports &amp; Analytics</h1><p>Country, status and date-based application reports</p></div></div>
+        <div class="stats report-stats">
+          <article><span>Applications in report</span><strong id="reportTotal">0</strong></article>
+          <article><span>Visa success</span><strong id="reportSuccess">0</strong></article>
+          <article><span>On process</span><strong id="reportProcess">0</strong></article>
+          <article><span>Refused</span><strong id="reportRefused">0</strong></article>
+        </div>
+        <div class="panel report-filters">
+          <h2>Report filters</h2>
+          <div class="formgrid">
+            <label>Country<select id="reportCountry"><option value="">All countries</option><option>Canada</option><option>USA</option><option>Schengen</option><option>UK</option><option>Australia</option><option>Germany</option><option>Other</option></select></label>
+            <label>Application status<select id="reportStatus"><option value="">All statuses</option><option>New Customer</option><option>On Process</option><option>Visa Success</option><option>Refused</option><option>Closed</option></select></label>
+            <label>From date<input id="reportFrom" type="date"></label>
+            <label>To date<input id="reportTo" type="date"></label>
+            <label>Report date field<select id="reportDateField"><option value="file_opening_date">File opening date</option><option value="submission_date">Submission date</option><option value="decision_date">Decision date</option></select></label>
+          </div>
+          <div class="formactions"><button id="generateReport" type="button">Generate report</button><button id="resetReport" class="secondary" type="button">Reset filters</button><button id="exportCsv" class="secondary" type="button">Export Excel (CSV)</button><button id="printReport" class="secondary" type="button">Print / Save PDF</button></div>
+          <p id="reportMsg" class="message" role="status">Showing all applications.</p>
+        </div>
+        <div class="panel report-table-wrap"><h2>Report results</h2><div class="table-scroll"><table class="report-table"><thead><tr><th>Customer ID</th><th>Customer name</th><th>Country</th><th>Visa type</th><th>Reference</th><th>File date</th><th>Submission date</th><th>Status</th><th>Decision date</th></tr></thead><tbody id="reportRows"><tr><td colspan="9">No application records yet.</td></tr></tbody></table></div></div>
       </section>
       <section id="customerForm" class="panel hidden">
         <div class="pagehead"><div><h2 id="formTitle">Add customer</h2><p>Customer details and visa case information</p></div><button id="cancelForm" class="secondary">Close</button></div>
