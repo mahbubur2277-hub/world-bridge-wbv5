@@ -1,6 +1,6 @@
 {
-  "name": "World Bridge Visa WBV3",
-  "short_name": "WBV3",
+  "name": "World Bridge Visa WBV05",
+  "short_name": "WBV05",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
